@@ -7,22 +7,14 @@ export default defineConfig({
     tailwindcss(),
     react()
   ],
+
   server: {
     allowedHosts: true,
   },
+
   build: {
-    // Split vendor chunks for better caching
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom'],
-          'vendor-motion': ['motion'],
-          'vendor-lenis': ['lenis'],
-        }
-      }
-    },
-    // Enable minification and source map for production
     minify: 'terser',
+
     terserOptions: {
       compress: {
         drop_console: true,
